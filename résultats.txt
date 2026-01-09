@@ -1,0 +1,84 @@
+
+Installing collected packages: huey, gunicorn, graphql-core, graphql-relay, docker, graphene, Flask-CORS, databricks-sdk, mlflow-tracing, mlflow-skinny, mlflow
+Successfully installed Flask-CORS-6.0.2 databricks-sdk-0.77.0 docker-7.1.0 graphene-3.4.3 graphql-core-3.2.7 graphql-relay-3.2.0 gunicorn-23.0.0 huey-2.6.0 mlflow-3.8.1 mlflow-skinny-3.8.1 mlflow-tracing-3.8.1
+
+============================================================
+CHARGEMENT ET PRÉPARATION DES DONNÉES MNIST
+============================================================
+Downloading data from https://storage.googleapis.com/tensorflow/tf-keras-datasets/mnist.npz
+11490434/11490434 ━━━━━━━━━━━━━━━━━━━━ 0s 0us/step
+
+Train     : (54000, 784) → 54000 échantillons
+Validation: (6000, 784) → 6000 échantillons
+Test      : (10000, 784) → 10000 échantillons
+
+============================================================
+EXERCICE 1 : Modèle de base - Diagnostic Bias/Variance
+============================================================
+/usr/local/lib/python3.12/dist-packages/keras/src/layers/core/dense.py:93: UserWarning: Do not pass an `input_shape`/`input_dim` argument to a layer. When using Sequential models, prefer using an `Input(shape)` object as the first layer in the model instead.
+  super().__init__(activity_regularizer=activity_regularizer, **kwargs)
+Epoch 1/10
+422/422 ━━━━━━━━━━━━━━━━━━━━ 7s 14ms/step - accuracy: 0.8624 - loss: 0.4962 - val_accuracy: 0.9678 - val_loss: 0.1202
+Epoch 2/10
+422/422 ━━━━━━━━━━━━━━━━━━━━ 10s 14ms/step - accuracy: 0.9634 - loss: 0.1257 - val_accuracy: 0.9753 - val_loss: 0.0894
+Epoch 3/10
+422/422 ━━━━━━━━━━━━━━━━━━━━ 5s 12ms/step - accuracy: 0.9789 - loss: 0.0765 - val_accuracy: 0.9780 - val_loss: 0.0731
+Epoch 4/10
+422/422 ━━━━━━━━━━━━━━━━━━━━ 6s 13ms/step - accuracy: 0.9851 - loss: 0.0520 - val_accuracy: 0.9792 - val_loss: 0.0689
+Epoch 5/10
+422/422 ━━━━━━━━━━━━━━━━━━━━ 5s 13ms/step - accuracy: 0.9901 - loss: 0.0370 - val_accuracy: 0.9808 - val_loss: 0.0703
+Epoch 6/10
+422/422 ━━━━━━━━━━━━━━━━━━━━ 5s 12ms/step - accuracy: 0.9934 - loss: 0.0257 - val_accuracy: 0.9800 - val_loss: 0.0665
+Epoch 7/10
+422/422 ━━━━━━━━━━━━━━━━━━━━ 6s 14ms/step - accuracy: 0.9951 - loss: 0.0196 - val_accuracy: 0.9807 - val_loss: 0.0663
+Epoch 8/10
+422/422 ━━━━━━━━━━━━━━━━━━━━ 5s 11ms/step - accuracy: 0.9968 - loss: 0.0144 - val_accuracy: 0.9812 - val_loss: 0.0660
+Epoch 9/10
+422/422 ━━━━━━━━━━━━━━━━━━━━ 6s 14ms/step - accuracy: 0.9978 - loss: 0.0113 - val_accuracy: 0.9820 - val_loss: 0.0638
+Epoch 10/10
+422/422 ━━━━━━━━━━━━━━━━━━━━ 5s 12ms/step - accuracy: 0.9986 - loss: 0.0082 - val_accuracy: 0.9843 - val_loss: 0.0627
+
+Résultats Modèle de Base :
+Accuracy Train final     : 0.9984
+Accuracy Validation final: 0.9843
+Accuracy Test            : 0.9816
+
+============================================================
+EXERCICE 2 : Régularisation L2 + Dropout
+============================================================
+Epoch 1/10
+422/422 ━━━━━━━━━━━━━━━━━━━━ 8s 17ms/step - accuracy: 0.8512 - loss: 0.8574 - val_accuracy: 0.9653 - val_loss: 0.2871
+Epoch 2/10
+422/422 ━━━━━━━━━━━━━━━━━━━━ 6s 14ms/step - accuracy: 0.9512 - loss: 0.3017 - val_accuracy: 0.9718 - val_loss: 0.2107
+Epoch 3/10
+422/422 ━━━━━━━━━━━━━━━━━━━━ 7s 17ms/step - accuracy: 0.9623 - loss: 0.2325 - val_accuracy: 0.9748 - val_loss: 0.1916
+Epoch 4/10
+422/422 ━━━━━━━━━━━━━━━━━━━━ 6s 15ms/step - accuracy: 0.9637 - loss: 0.2165 - val_accuracy: 0.9737 - val_loss: 0.1817
+Epoch 5/10
+422/422 ━━━━━━━━━━━━━━━━━━━━ 7s 16ms/step - accuracy: 0.9686 - loss: 0.1939 - val_accuracy: 0.9732 - val_loss: 0.1848
+Epoch 6/10
+422/422 ━━━━━━━━━━━━━━━━━━━━ 6s 15ms/step - accuracy: 0.9694 - loss: 0.1901 - val_accuracy: 0.9693 - val_loss: 0.1927
+Epoch 7/10
+422/422 ━━━━━━━━━━━━━━━━━━━━ 7s 17ms/step - accuracy: 0.9703 - loss: 0.1860 - val_accuracy: 0.9767 - val_loss: 0.1667
+Epoch 8/10
+422/422 ━━━━━━━━━━━━━━━━━━━━ 6s 15ms/step - accuracy: 0.9717 - loss: 0.1787 - val_accuracy: 0.9772 - val_loss: 0.1640
+Epoch 9/10
+422/422 ━━━━━━━━━━━━━━━━━━━━ 8s 18ms/step - accuracy: 0.9718 - loss: 0.1770 - val_accuracy: 0.9778 - val_loss: 0.1583
+Epoch 10/10
+422/422 ━━━━━━━━━━━━━━━━━━━━ 6s 15ms/step - accuracy: 0.9747 - loss: 0.1686 - val_accuracy: 0.9785 - val_loss: 0.1567
+
+Résultats Avec Régularisation :
+Accuracy Train final     : 0.9722
+Accuracy Validation final: 0.9785
+Accuracy Test            : 0.9765
+2026/01/09 09:17:19 INFO mlflow.tracking.fluent: Experiment with name 'TP2_Comparaison_Optimiseurs' does not exist. Creating a new experiment.
+
+============================================================
+EXERCICE 3 : Comparaison des Optimiseurs
+============================================================
+
+Entraînement avec l'optimiseur : SGD_with_momentum
+→ Validation Accuracy finale : 0.9758
+→ Test Accuracy             : 0.9723
+
+Entraînement avec l'optimiseur : RMSprop
